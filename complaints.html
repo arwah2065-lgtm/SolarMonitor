@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SolarMonitor - Complaints</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="complaints.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="nav-brand">
+            <div class="nav-logo">
+                <i class="fa-solid fa-sun"></i>
+            </div>
+
+            <div>
+                <h2>SolarMonitor</h2>
+                <span>ENERGY INTELLIGENCE</span>
+            </div>
+        </div>
+
+        <a href="dashboard.html" class="back-btn">
+            <i class="fa-solid fa-arrow-left"></i>
+            Back to Dashboard
+        </a>
+    </nav>
+
+
+    <main class="complaints-container">
+
+        <div class="page-heading">
+
+            <div class="heading-icon">
+                <i class="fa-solid fa-comments"></i>
+            </div>
+
+            <span class="system-tag">
+                <i class="fa-solid fa-circle"></i>
+                CUSTOMER SUPPORT
+            </span>
+
+            <h1>Complaints & Feedback</h1>
+
+            <p>
+                We value your feedback.
+                Let us know if you experience any problems
+                with your solar energy system.
+            </p>
+
+        </div>
+
+
+        <section class="complaint-card">
+
+            <div class="card-heading">
+                <div>
+                    <h2>Submit a Complaint</h2>
+                    <p>Describe your problem below.</p>
+                </div>
+
+                <div class="card-icon">
+                    <i class="fa-solid fa-pen-to-square"></i>
+                </div>
+            </div>
+
+
+            <form id="complaintForm">
+
+                <div class="input-group">
+                    <label>Customer Name</label>
+
+                    <input
+                        type="text"
+                        id="customerName"
+                        placeholder="Enter your name"
+                        required
+                    >
+                </div>
+
+
+                <div class="input-group">
+                    <label>Complaint Category</label>
+
+                    <select id="category" required>
+                        <option value="">Select a category</option>
+                        <option>Solar Panels</option>
+                        <option>Battery Issues</option>
+                        <option>Energy Consumption</option>
+                        <option>System Connection</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+
+                <div class="input-group">
+                    <label>Complaint Description</label>
+
+                    <textarea
+                        id="complaintText"
+                        placeholder="Please describe your problem in detail..."
+                        rows="7"
+                        required
+                    ></textarea>
+
+                    <span class="helper-text">
+                        <i class="fa-solid fa-circle-info"></i>
+                        Please provide enough details to help us understand your issue.
+                    </span>
+                </div>
+
+
+                <button type="submit" class="submit-btn">
+                    Submit Complaint
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+
+            </form>
+
+
+            <div id="successMessage" class="success-message">
+                <i class="fa-solid fa-circle-check"></i>
+                Your complaint has been saved successfully!
+            </div>
+
+        </section>
+
+
+        <div class="support-note">
+            <i class="fa-solid fa-shield-halved"></i>
+
+            <p>
+                Your feedback helps us improve our
+                energy monitoring experience.
+            </p>
+        </div>
+
+    </main>
+
+
+    <script>
+
+        const savedName =
+            localStorage.getItem('solarUserName') || '';
+
+        document.getElementById('customerName').value = savedName;
+
+
+        document.getElementById('complaintForm')
+        .addEventListener('submit', function(e) {
+
+            e.preventDefault();
+
+            const complaint = {
+                name: document.getElementById('customerName').value,
+                category: document.getElementById('category').value,
+                message: document.getElementById('complaintText').value,
+                date: new Date().toLocaleString()
+            };
+
+            let complaints =
+                JSON.parse(localStorage.getItem('complaints')) || [];
+
+            complaints.push(complaint);
+
+            localStorage.setItem(
+                'complaints',
+                JSON.stringify(complaints)
+            );
+
+            document.getElementById('complaintForm').reset();
+
+            document.getElementById('customerName').value = savedName;
+
+            document.getElementById('successMessage').style.display = 'flex';
+
+        });
+
+    </script>
+
+</body>
+</html>

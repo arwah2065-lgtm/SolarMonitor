@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SolarMonitor | Admin Complaints</title>
+  <link rel="stylesheet" href="admin.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div class="app-shell">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon"><i class="fa-solid fa-solar-panel"></i></div>
+      <div>
+        <h2>SolarMonitor</h2>
+        <span>ENERGY INTELLIGENCE</span>
+      </div>
+    </div>
+
+    <div class="side-label">MAIN MENU</div>
+
+    <nav class="navigation">
+      <a href="dashboard.html">
+        <i class="fa-solid fa-chart-pie"></i>
+        <span>Overview</span>
+      </a>
+
+      <a href="admin.html" class="active">
+        <i class="fa-solid fa-clipboard-list"></i>
+        <span>Complaints</span>
+        <span class="nav-dot"></span>
+      </a>
+
+      <a href="complaints.html">
+        <i class="fa-regular fa-message"></i>
+        <span>Submit Complaint</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="admin-profile">
+        <div class="avatar"><i class="fa-solid fa-user-shield"></i></div>
+        <div>
+          <strong>Administrator</strong>
+          <span>System Manager</span>
+        </div>
+      </div>
+
+      <a href="index.html" class="logout">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        Sign Out
+      </a>
+    </div>
+  </aside>
+
+  <main class="main-content">
+
+    <header class="topbar">
+      <div>
+        <div class="breadcrumb">Dashboard <span>/</span> Complaints</div>
+        <h1>Complaints Management</h1>
+        <p>Monitor, review, and manage customer complaints.</p>
+      </div>
+
+      <button class="refresh-btn" id="refreshBtn">
+        <i class="fa-solid fa-rotate"></i>
+        Refresh Data
+      </button>
+    </header>
+
+    <section class="update-strip">
+      <div class="update-icon">
+        <i class="fa-regular fa-clock"></i>
+      </div>
+
+      <div>
+        <span>LAST DASHBOARD REFRESH</span>
+        <strong id="lastRefresh">--</strong>
+      </div>
+
+      <div class="demo-label">
+        <i class="fa-solid fa-circle-info"></i>
+        Browser Demo Data
+      </div>
+    </section>
+
+    <section class="stats-grid">
+
+      <article class="stat-card">
+        <div class="stat-top">
+          <span>Total Complaints</span>
+          <div class="stat-icon orange">
+            <i class="fa-solid fa-inbox"></i>
+          </div>
+        </div>
+        <h2 id="totalCount">0</h2>
+        <p>All submitted complaints</p>
+      </article>
+
+      <article class="stat-card">
+        <div class="stat-top">
+          <span>Pending</span>
+          <div class="stat-icon yellow">
+            <i class="fa-regular fa-hourglass-half"></i>
+          </div>
+        </div>
+        <h2 id="pendingCount">0</h2>
+        <p>Waiting for review</p>
+      </article>
+
+      <article class="stat-card">
+        <div class="stat-top">
+          <span>In Progress</span>
+          <div class="stat-icon blue">
+            <i class="fa-solid fa-spinner"></i>
+          </div>
+        </div>
+        <h2 id="progressCount">0</h2>
+        <p>Currently being handled</p>
+      </article>
+
+      <article class="stat-card">
+        <div class="stat-top">
+          <span>Resolved</span>
+          <div class="stat-icon green">
+            <i class="fa-solid fa-circle-check"></i>
+          </div>
+        </div>
+        <h2 id="resolvedCount">0</h2>
+        <p>Successfully resolved</p>
+      </article>
+
+    </section>
+
+    <section class="complaints-panel">
+
+      <div class="panel-heading">
+        <div>
+          <h2>Customer Complaints</h2>
+          <p>Review complaint details and update their status.</p>
+        </div>
+
+        <span class="records-count" id="recordsCount">0 Records</span>
+      </div>
+
+      <div class="filters">
+
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search by customer or complaint..."
+          >
+        </div>
+
+        <select id="statusFilter">
+          <option value="all">All Statuses</option>
+          <option value="Pending">Pending</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Resolved">Resolved</option>
+        </select>
+
+        <!-- Categories synchronized with complaints.html -->
+        <select id="categoryFilter">
+          <option value="all">All Categories</option>
+          <option value="Solar Panels">Solar Panels</option>
+          <option value="Battery Issues">Battery Issues</option>
+          <option value="Energy Consumption">Energy Consumption</option>
+          <option value="System Connection">System Connection</option>
+          <option value="Other">Other</option>
+        </select>
+
+      </div>
+
+      <div class="table-wrap">
+
+        <table>
+          <thead>
+            <tr>
+              <th>Customer</th>
+              <th>Category</th>
+              <th>Submitted At</th>
+              <th>Status</th>
+              <th>Last Status Update</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+
+          <tbody id="complaintsTable"></tbody>
+        </table>
+
+        <div class="empty-state" id="emptyState">
+          <i class="fa-regular fa-folder-open"></i>
+          <h3>No complaints found</h3>
+          <p>New customer complaints will appear here.</p>
+        </div>
+
+      </div>
+
+      <div class="table-footer">
+        <span id="resultSummary">Showing 0 complaints</span>
+
+        <span>
+          <i class="fa-solid fa-shield-halved"></i>
+          Complaint records are stored locally in this demo
+        </span>
+      </div>
+
+    </section>
+
+    <footer class="page-footer">
+      <span>© 2026 SolarMonitor. Admin Dashboard.</span>
+      <span>ENERGY INTELLIGENCE</span>
+    </footer>
+
+  </main>
+</div>
+
+<!-- Complaint Details Modal -->
+
+<div class="modal-overlay" id="detailsModal">
+
+  <div class="modal">
+
+    <div class="modal-header">
+      <div>
+        <span class="modal-eyebrow">CUSTOMER SUPPORT</span>
+        <h2>Complaint Details</h2>
+      </div>
+
+      <button class="close-btn" id="closeModal" aria-label="Close">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <div class="modal-body">
+
+      <div class="detail-grid">
+
+        <div class="detail-item">
+          <span>Customer Name</span>
+          <strong id="detailName">--</strong>
+        </div>
+
+        <div class="detail-item">
+          <span>Category</span>
+          <strong id="detailCategory">--</strong>
+        </div>
+
+        <div class="detail-item">
+          <span>Submitted At</span>
+          <strong id="detailDate">--</strong>
+        </div>
+
+        <div class="detail-item">
+          <span>Last Status Update</span>
+          <strong id="detailUpdated">--</strong>
+        </div>
+
+      </div>
+
+      <div class="message-box">
+        <span>Complaint Description</span>
+        <p id="detailMessage">--</p>
+      </div>
+
+      <div class="status-editor">
+
+        <label for="statusSelect">Update Complaint Status</label>
+
+        <select id="statusSelect">
+          <option value="Pending">Pending</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Resolved">Resolved</option>
+        </select>
+
+        <button id="saveStatusBtn">
+          <i class="fa-solid fa-check"></i>
+          Save Status
+        </button>
+
+        <p id="saveFeedback" class="save-feedback"></p>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+
+  const STORAGE_KEY = "complaints";
+
+  let complaints = [];
+  let selectedIndex = null;
+
+  const tableBody = document.getElementById("complaintsTable");
+  const emptyState = document.getElementById("emptyState");
+
+  // Load complaints from local storage
+
+  function loadComplaints() {
+
+    try {
+      complaints = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+
+      if (!Array.isArray(complaints)) {
+        complaints = [];
+      }
+
+    } catch {
+      complaints = [];
+    }
+
+    complaints.forEach(item => {
+
+      if (!item.status) {
+        item.status = "Pending";
+      }
+
+    });
+
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify(complaints)
+    );
+
+    updateDashboard();
+  }
+
+  // Protect displayed data
+
+  function escapeHTML(value) {
+
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    })[char]);
+
+  }
+
+  // Format date and time
+
+  function formatDate(value) {
+
+    if (!value) return "Not available";
+
+    const parsed = new Date(value);
+
+    if (!Number.isNaN(parsed.getTime())) {
+      return parsed.toLocaleString();
+    }
+
+    return String(value);
+  }
+
+  // Status styling
+
+  function statusClass(status) {
+
+    if (status === "Resolved") return "resolved";
+
+    if (status === "In Progress") return "progress";
+
+    return "pending";
+  }
+
+  // Update statistics
+
+  function updateDashboard() {
+
+    const total = complaints.length;
+
+    const pending = complaints.filter(
+      c => (c.status || "Pending") === "Pending"
+    ).length;
+
+    const progress = complaints.filter(
+      c => c.status === "In Progress"
+    ).length;
+
+    const resolved = complaints.filter(
+      c => c.status === "Resolved"
+    ).length;
+
+    document.getElementById("totalCount").textContent = total;
+    document.getElementById("pendingCount").textContent = pending;
+    document.getElementById("progressCount").textContent = progress;
+    document.getElementById("resolvedCount").textContent = resolved;
+
+    renderComplaints();
+
+    document.getElementById("lastRefresh").textContent =
+      new Date().toLocaleString();
+  }
+
+  // Render complaints table
+
+  function renderComplaints() {
+
+    const search = document.getElementById("searchInput")
+      .value.trim().toLowerCase();
+
+    const status = document.getElementById("statusFilter").value;
+
+    const category = document.getElementById("categoryFilter").value;
+
+    const filtered = complaints
+      .map((complaint, index) => ({ complaint, index }))
+
+      .filter(({ complaint }) => {
+
+        const text = `
+          ${complaint.name || ""}
+          ${complaint.category || ""}
+          ${complaint.message || ""}
+        `.toLowerCase();
+
+        const complaintStatus = complaint.status || "Pending";
+
+        return text.includes(search)
+          && (status === "all" || complaintStatus === status)
+          && (category === "all" || complaint.category === category);
+
+      });
+
+    tableBody.innerHTML = filtered.map(({ complaint, index }) => `
+
+      <tr>
+
+        <td>
+          <div class="customer-cell">
+
+            <div class="customer-avatar">
+              ${escapeHTML(
+                (complaint.name || "C").charAt(0).toUpperCase()
+              )}
+            </div>
+
+            <div>
+              <strong>
+                ${escapeHTML(complaint.name || "Unknown Customer")}
+              </strong>
+              <small>Customer</small>
+            </div>
+
+          </div>
+        </td>
+
+        <td>
+          <span class="category-tag">
+            ${escapeHTML(complaint.category || "Other")}
+          </span>
+        </td>
+
+        <td class="date-cell">
+          ${escapeHTML(formatDate(complaint.date))}
+        </td>
+
+        <td>
+          <span class="status-badge ${statusClass(complaint.status || "Pending")}">
+            ${escapeHTML(complaint.status || "Pending")}
+          </span>
+        </td>
+
+        <td class="date-cell">
+          ${escapeHTML(formatDate(complaint.statusUpdatedAt))}
+        </td>
+
+        <td>
+          <button class="view-btn" data-index="${index}">
+            <i class="fa-regular fa-eye"></i>
+            View
+          </button>
+        </td>
+
+      </tr>
+
+    `).join("");
+
+    emptyState.style.display =
+      filtered.length ? "none" : "block";
+
+    document.getElementById("recordsCount").textContent =
+      `${filtered.length} Records`;
+
+    document.getElementById("resultSummary").textContent =
+      `Showing ${filtered.length} of ${complaints.length} complaints`;
+
+    tableBody.querySelectorAll(".view-btn").forEach(button => {
+
+      button.addEventListener("click", () => {
+
+        openDetails(Number(button.dataset.index));
+
+      });
+
+    });
+
+  }
+
+  // Open complaint details
+
+  function openDetails(index) {
+
+    selectedIndex = index;
+
+    const complaint = complaints[index];
+
+    if (!complaint) return;
+
+    document.getElementById("detailName").textContent =
+      complaint.name || "Unknown Customer";
+
+    document.getElementById("detailCategory").textContent =
+      complaint.category || "Other";
+
+    document.getElementById("detailDate").textContent =
+      formatDate(complaint.date);
+
+    document.getElementById("detailUpdated").textContent =
+      formatDate(complaint.statusUpdatedAt);
+
+    document.getElementById("detailMessage").textContent =
+      complaint.message || "No description provided.";
+
+    document.getElementById("statusSelect").value =
+      complaint.status || "Pending";
+
+    document.getElementById("saveFeedback").textContent = "";
+
+    document.getElementById("detailsModal").classList.add("show");
+
+  }
+
+  // Close modal
+
+  function closeDetails() {
+
+    document.getElementById("detailsModal").classList.remove("show");
+
+    selectedIndex = null;
+
+  }
+
+  // Save complaint status
+
+  document.getElementById("saveStatusBtn").addEventListener("click", () => {
+
+    if (
+      selectedIndex === null ||
+      !complaints[selectedIndex]
+    ) return;
+
+    const newStatus =
+      document.getElementById("statusSelect").value;
+
+    const oldStatus =
+      complaints[selectedIndex].status || "Pending";
+
+    if (newStatus !== oldStatus) {
+
+      complaints[selectedIndex].status = newStatus;
+
+      complaints[selectedIndex].statusUpdatedAt =
+        new Date().toISOString();
+
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(complaints)
+      );
+
+      updateDashboard();
+
+      document.getElementById("detailUpdated").textContent =
+        formatDate(complaints[selectedIndex].statusUpdatedAt);
+
+    }
+
+    document.getElementById("saveFeedback").textContent =
+      "Status saved successfully.";
+
+  });
+
+  // Event listeners
+
+  document.getElementById("closeModal")
+    .addEventListener("click", closeDetails);
+
+  document.getElementById("detailsModal")
+    .addEventListener("click", event => {
+
+      if (event.target.id === "detailsModal") {
+        closeDetails();
+      }
+
+    });
+
+  document.getElementById("searchInput")
+    .addEventListener("input", renderComplaints);
+
+  document.getElementById("statusFilter")
+    .addEventListener("change", renderComplaints);
+
+  document.getElementById("categoryFilter")
+    .addEventListener("change", renderComplaints);
+
+  document.getElementById("refreshBtn")
+    .addEventListener("click", loadComplaints);
+
+  // Initial loading
+
+  loadComplaints();
+
+</script>
+
+</body>
+</html>

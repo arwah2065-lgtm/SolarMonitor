@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SolarMonitor - Energy Overview</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-brand">
+            <div class="nav-logo"><i class="fa-solid fa-sun"></i></div>
+            <div>
+                <h2>SolarMonitor</h2>
+                <span>ENERGY INTELLIGENCE</span>
+            </div>
+        </div>
+        <a href="index.html" class="logout-btn"><i class="fa-solid fa-arrow-right-from-bracket"></i> Exit Preview</a>
+    </nav>
+
+    <main class="dashboard-container">
+        <header class="welcome-section">
+            <div class="system-tag">
+                <i class="fa-solid fa-sun"></i> Your system at a glance
+            </div>
+            <h1 id="greetingTitle">Good afternoon, Aya</h1>
+            <p class="subtitle">Here’s your home energy overview for today.</p>
+            <div class="preview-alert">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <span>Illustrative preview · Not live data</span>
+            </div>
+        </header>
+
+        <section class="kpi-grid">
+            <div class="card">
+                <div class="card-top">
+                    <div>
+                        <span class="card-label">Solar power</span>
+                        <div class="card-value">4,280 <span class="unit">W</span></div>
+                    </div>
+                    <div class="icon-box orange-bg">
+                        <i class="fa-solid fa-sun"></i>
+                    </div>
+                </div>
+                <div class="card-divider"></div>
+                <div class="card-bottom">
+                    <span class="bottom-label">PV array output</span>
+                    <span class="trend positive"><i class="fa-solid fa-arrow-trend-up"></i> +8.2%</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-top">
+                    <div>
+                        <span class="card-label">Battery charge</span>
+                        <div class="card-value">82 <span class="unit">%</span></div>
+                    </div>
+                    <div class="icon-box green-bg">
+                        <i class="fa-solid fa-battery-three-quarters"></i>
+                    </div>
+                </div>
+                <div class="card-divider"></div>
+                <div class="card-bottom">
+                    <span class="bottom-label">Charging</span>
+                    <span class="trend positive">+ 1.24 kW</span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" style="width: 82%;"></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-top">
+                    <div>
+                        <span class="card-label">Energy consumption</span>
+                        <div class="card-value">1,620 <span class="unit">W</span></div>
+                    </div>
+                    <div class="icon-box gray-bg">
+                        <i class="fa-solid fa-plug"></i>
+                    </div>
+                </div>
+                <div class="card-divider"></div>
+                <div class="card-bottom">
+                    <span class="bottom-label">Connected loads</span>
+                    <span class="trend positive"><i class="fa-solid fa-arrow-trend-down"></i> -3.4%</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-top">
+                    <div>
+                        <span class="card-label">Solar energy today</span>
+                        <div class="card-value">24.6 <span class="unit">kWh</span></div>
+                    </div>
+                    <div class="icon-box green-bg">
+                        <i class="fa-solid fa-leaf"></i>
+                    </div>
+                </div>
+                <div class="card-divider"></div>
+                <div class="card-bottom">
+                    <span class="bottom-label">Generated today</span>
+                    <span class="status-text">On track</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="details-grid">
+            <div class="card chart-card">
+                <div class="chart-header">
+                    <div>
+                        <h3>Production vs. consumption</h3>
+                        <p id="chartSubtitle">Daily energy this week</p>
+                    </div>
+                    <div class="toggle-group">
+                        <button class="toggle-btn" id="btn24h" onclick="updateChart('24h')">24 hours</button>
+                        <button class="toggle-btn active" id="btn7d" onclick="updateChart('7d')">7 days</button>
+                    </div>
+                </div>
+
+                <div class="chart-legend-row">
+                    <div class="legends">
+                        <span><i class="dot orange"></i> Solar production</span>
+                        <span><i class="dot dark"></i> Energy consumption</span>
+                    </div>
+                    <span class="y-axis-label">Energy (kWh)</span>
+                </div>
+
+                <div class="canvas-container">
+                    <canvas id="energyChart"></canvas>
+                </div>
+            </div>
+
+            <div class="right-column">
+                <div class="card overview-card">
+                    <div class="overview-header">
+                        <div>
+                            <h3>System overview</h3>
+                            <p>Hybrid solar · Home</p>
+                        </div>
+                        <span class="demo-badge"><i class="dot gray"></i> Demo</span>
+                    </div>
+
+                    <div class="overview-list">
+                        <div class="overview-item">
+                            <div class="item-left">
+                                <div class="icon-box orange-bg"><i class="fa-solid fa-sun"></i></div>
+                                <div>
+                                    <h4>PV panels</h4>
+                                    <span>Power generated</span>
+                                </div>
+                            </div>
+                            <strong class="item-val">4.28 kW</strong>
+                        </div>
+
+                        <div class="vertical-connector"></div>
+
+                        <div class="overview-item">
+                            <div class="item-left">
+                                <div class="icon-box gray-bg"><i class="fa-solid fa-house"></i></div>
+                                <div>
+                                    <h4>Home loads</h4>
+                                    <span>Power consumed</span>
+                                </div>
+                            </div>
+                            <strong class="item-val">1.62 kW</strong>
+                        </div>
+
+                        <div class="vertical-connector"></div>
+
+                        <div class="overview-item">
+                            <div class="item-left">
+                                <div class="icon-box green-bg"><i class="fa-solid fa-bolt"></i></div>
+                                <div>
+                                    <h4>Battery</h4>
+                                    <span>Charging</span>
+                                </div>
+                            </div>
+                            <strong class="item-val">82%</strong>
+                        </div>
+                    </div>
+
+                    <div class="card-divider"></div>
+
+                    <div class="overview-footer">
+                        <div class="sample-title">
+                            <i class="fa-regular fa-clock"></i> Sample readings · updated for preview
+                        </div>
+                        <p>No ESP32 or other hardware is connected to this demonstration.</p>
+                    </div>
+                </div>
+
+                <div class="card info-card">
+                    <div class="icon-box orange-bg circle-icon">
+                        <i class="fa-solid fa-question"></i>
+                    </div>
+                    <div class="info-content">
+                        <h4>Preview readings, not a live system</h4>
+                        <p>Values on this screen are sample data. A future sensor connection can provide real readings.</p>
+                        <div class="ready-badge">
+                            <i class="fa-solid fa-check"></i> Ready for future integration
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const savedName = localStorage.getItem('solarUserName') || 'Aya';
+        document.getElementById('greetingTitle').textContent = `Good afternoon, ${savedName}`;
+
+        const ctx = document.getElementById('energyChart').getContext('2d');
+        
+        const data7Days = {
+            labels: ['Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun', 'Mon'],
+            production: [22.1, 24.3, 20.2, 26.4, 29.6, 27.1, 24.6],
+            consumption: [17.8, 18.5, 16.9, 19.2, 21.4, 20.1, 18.4]
+        };
+
+        const data24Hours = {
+            labels: ['00:00', '04:00', '08:00', '12:00', '16:00', '20:00', '23:59'],
+            production: [0, 0, 1.4, 4.3, 3.1, 0.2, 0],
+            consumption: [1.1, 0.9, 1.5, 1.6, 2.2, 2.8, 1.4]
+        };
+
+        let energyChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: data7Days.labels,
+                datasets: [
+                    {
+                        label: 'Solar production',
+                        data: data7Days.production,
+                        borderColor: '#f97316',
+                        backgroundColor: '#f97316',
+                        borderWidth: 2.5,
+                        tension: 0.4,
+                        pointRadius: 4,
+                        pointHoverRadius: 6
+                    },
+                    {
+                        label: 'Energy consumption',
+                        data: data7Days.consumption,
+                        borderColor: '#38bdf8',
+                        backgroundColor: '#38bdf8',
+                        borderWidth: 2.5,
+                        tension: 0.4,
+                        pointRadius: 4,
+                        pointHoverRadius: 6
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: {
+                    mode: 'index',
+                    intersect: false,
+                },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        backgroundColor: 'rgba(15, 23, 42, 0.95)',
+                        titleColor: '#ffffff',
+                        bodyColor: '#e2e8f0',
+                        borderColor: 'rgba(255, 255, 255, 0.12)',
+                        borderWidth: 1,
+                        padding: 12,
+                        displayColors: false,
+                        callbacks: {
+                            label: function(context) {
+                                return `${context.dataset.label} : ${context.parsed.y} kWh`;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 32,
+                        ticks: { stepSize: 8, color: '#94a3b8' },
+                        border: { display: false },
+                        grid: { color: 'rgba(255, 255, 255, 0.06)', borderDash: [4, 4] }
+                    },
+                    x: {
+                        ticks: { color: '#94a3b8' },
+                        border: { display: false },
+                        grid: { display: false }
+                    }
+                }
+            }
+        });
+
+        function updateChart(period) {
+            const btn24 = document.getElementById('btn24h');
+            const btn7 = document.getElementById('btn7d');
+            const subtitle = document.getElementById('chartSubtitle');
+
+            if (period === '24h') {
+                btn24.classList.add('active');
+                btn7.classList.remove('active');
+                subtitle.textContent = 'Hourly energy today';
+                energyChart.data.labels = data24Hours.labels;
+                energyChart.data.datasets[0].data = data24Hours.production;
+                energyChart.data.datasets[1].data = data24Hours.consumption;
+                energyChart.options.scales.y.max = 6;
+                energyChart.options.scales.y.ticks.stepSize = 1.5;
+            } else {
+                btn7.classList.add('active');
+                btn24.classList.remove('active');
+                subtitle.textContent = 'Daily energy this week';
+                energyChart.data.labels = data7Days.labels;
+                energyChart.data.datasets[0].data = data7Days.production;
+                energyChart.data.datasets[1].data = data7Days.consumption;
+                energyChart.options.scales.y.max = 32;
+                energyChart.options.scales.y.ticks.stepSize = 8;
+            }
+            energyChart.update();
+        }
+    </script>
+    <a href="complaints.html" class="complaint-float">
+    <i class="fa-solid fa-comment-dots"></i>
+    <span>Complaints</span>
+</a>
+</body>
+</html>
